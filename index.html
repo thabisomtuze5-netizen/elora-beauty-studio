@@ -1,4 +1,4 @@
-⁸<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -36,8 +36,6 @@ body {
 }
 
 a { text-decoration: none; }
-
-/* HEADER */
 
 header {
     position: sticky;
@@ -266,7 +264,7 @@ section { padding: 90px 8%; }
     font-size: 14px;
 }
 
-/* SERVICES WITH REAL PHOTOS */
+/* SERVICES */
 
 .services { background: white; }
 
@@ -719,8 +717,6 @@ footer p {
     </nav>
 </header>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
     <div class="hero-content">
         <div class="eyebrow">Beauty • Style • Confidence</div>
@@ -751,8 +747,6 @@ footer p {
         <span>CONFIDENCE IN EVERY STYLE</span>
     </div>
 </div>
-
-<!-- SERVICES -->
 
 <section class="services" id="services">
 
@@ -802,8 +796,6 @@ footer p {
                 <div class="price">From R200</div>
             </div>
         </div>
-
-        <!-- ONE HAIR COLOUR SHOWCASE WITH FIVE COLOUR PHOTOS -->
 
         <div class="service-card colour-card reveal">
             <div class="colour-showcase">
@@ -869,8 +861,6 @@ footer p {
     </div>
 </section>
 
-<!-- ABOUT -->
-
 <section class="about" id="about">
 
     <div class="about-image-wrap reveal">
@@ -906,8 +896,6 @@ footer p {
     </div>
 
 </section>
-
-<!-- GALLERY -->
 
 <section class="gallery" id="gallery">
 
@@ -945,8 +933,6 @@ footer p {
 
     </div>
 </section>
-
-<!-- BOOKING -->
 
 <section class="booking" id="booking">
 
@@ -1027,8 +1013,6 @@ footer p {
     </div>
 </section>
 
-<!-- CONTACT -->
-
 <section class="contact" id="contact">
     <span class="eyebrow">WE CAN'T WAIT TO MEET YOU</span>
 
@@ -1036,7 +1020,7 @@ footer p {
 
     <p>We would love to welcome you to Elora Beauty Studio.</p>
     <p>Location: Johannesburg, South Africa</p>
-    <p>Phone: 012 345 6789</p>
+    <p>Phone: 083 364 9739</p>
     <p>Monday - Saturday: 09:00 - 17:00</p>
 
     <a href="#booking" class="btn">BOOK YOUR VISIT ↗</a>
@@ -1080,7 +1064,7 @@ const localToday = new Date(
 
 dateInput.min = localToday;
 
-// WHATSAPP BOOKING
+// WHATSAPP BOOKING - CORRECTED
 
 document.getElementById("bookingForm").addEventListener("submit", function(e) {
 
@@ -1093,8 +1077,8 @@ document.getElementById("bookingForm").addEventListener("submit", function(e) {
     const time = document.getElementById("time").value;
     const message = document.getElementById("message").value.trim();
 
-    // Replace with the salon's real WhatsApp number.
-    const whatsappNumber = "27833649734";
+    // Elora Beauty Studio WhatsApp number
+    const whatsappNumber = "27833649739";
 
     const bookingMessage =
         "Hello Elora Beauty Studio! I would like to request an appointment.\n\n" +
@@ -1106,10 +1090,14 @@ document.getElementById("bookingForm").addEventListener("submit", function(e) {
         "Additional Message: " + (message || "None");
 
     const whatsappURL =
-        "https://wa.me/" + whatsappNumber +
-        "?text=" + encodeURIComponent(bookingMessage);
+        "https://api.whatsapp.com/send?phone=" +
+        whatsappNumber +
+        "&text=" +
+        encodeURIComponent(bookingMessage);
 
-    window.open(whatsappURL, "_blank");
+    // Navigate to WhatsApp instead of opening a new tab
+    window.location.href = whatsappURL;
+
 });
 
 // SCROLL REVEAL
